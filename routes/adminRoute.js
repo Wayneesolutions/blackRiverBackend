@@ -274,25 +274,27 @@ adminRoute.get('/issue/search', authMiddleware,
 
 
 // Vehicle Assessment
+// These records have no company field, so any admin could read, edit and delete every
+// company's assessments. Limited to superadmin until they are scoped per company.
 
 adminRoute.post('/vehicle-assessment', authMiddleware,
-  authorizeRoles('admin', 'superadmin'), createVehicleAssessment)
+  authorizeRoles('superadmin'), createVehicleAssessment)
 
 adminRoute.get('/vehicle-assessment', authMiddleware,
-  authorizeRoles('admin', 'superadmin'), getVehicleAssessments)
+  authorizeRoles('superadmin'), getVehicleAssessments)
 adminRoute.get(
   '/vehicle-assessment/search',
   authMiddleware,
-  authorizeRoles('admin', 'superadmin'),
+  authorizeRoles('superadmin'),
   searchVehicleAssessments
 )
 adminRoute.get('/vehicle-assessment/:id', authMiddleware,
-  authorizeRoles('admin', 'superadmin'), getVehicleAssessmentById)
+  authorizeRoles('superadmin'), getVehicleAssessmentById)
 adminRoute.put('/vehicle-assessment/:id', authMiddleware,
-  authorizeRoles('admin', 'superadmin'), updateVehicleAssessment)
+  authorizeRoles('superadmin'), updateVehicleAssessment)
 
 adminRoute.delete('/vehicle-assessment/:id', authMiddleware,
-  authorizeRoles('admin', 'superadmin'), deleteVehicleAssessment)
+  authorizeRoles('superadmin'), deleteVehicleAssessment)
 
 // feedback
 
