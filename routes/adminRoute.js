@@ -854,25 +854,25 @@ adminRoute.get(
 
 adminRoute.post(
   '/incidents',
+  authMiddleware,
+  authorizeRoles('admin', 'superadmin', 'Compliance Manager'),
   FileUpload.fields([
     { name: 'accidentReport', maxCount: 1 },
     { name: 'accidentPictures', maxCount: 20 },
     { name: 'accidentVideo', maxCount: 1 }
   ]),
-  authMiddleware,
-  authorizeRoles('admin', 'superadmin', 'Compliance Manager'),
   createIncident
 )
 
 adminRoute.put(
   '/incidents/:id',
+  authMiddleware,
+  authorizeRoles('admin', 'superadmin', 'Compliance Manager'),
   FileUpload.fields([
     { name: 'accidentReport', maxCount: 1 },
     { name: 'accidentPictures', maxCount: 20 },
     { name: 'accidentVideo', maxCount: 1 }
   ]),
-  authMiddleware,
-  authorizeRoles('admin', 'superadmin', 'Compliance Manager'),
   updateIncident
 )
 

@@ -2,6 +2,8 @@ import express from 'express'
 import { changeDriverPassword, driverProfile, loginDriver, registerDriver, getCompanyDispatchers } from '../controllers/driverController.js'
 import { FileUpload } from '../middleware/upload.js'
 import { driverAuth } from '../middleware/authDriver.js'
+import { authMiddleware } from '../middleware/authMiddleware.js'
+import { authorizeRoles } from '../middleware/authRoles.js'
 import { activeLoads, deliveredLoads, pendingLoads, startedLoads, startOrder, updateLoadStatus } from '../controllers/loadController.js'
 import { getVehicles, getVehiclesData, selectedVehicle } from '../controllers/vehicleController.js'
 import { getNotificationsByDriver } from '../controllers/activitylogController.js'
@@ -20,7 +22,9 @@ import {
 } from '../controllers/driver/eldDocumentController.js'
 export const driverRoute = express.Router()
 
-driverRoute.post('/create', FileUpload.single('file'), registerDriver)
+// Creating a driver account is an admin action. This route used to be open to anyone, which
+// let strangers create active accounts and returned the stored password hash.
+driverRoute.post('/create', authMiddleware, authorizeRoles('admin', 'superadmin'), FileUpload.single('file'), registerDriver)
 driverRoute.post('/login', loginDriver)
 
 
