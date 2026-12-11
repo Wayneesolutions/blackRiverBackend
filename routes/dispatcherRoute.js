@@ -724,6 +724,8 @@ dispatcherRoute.get(
 )
 dispatcherRoute.post(
   '/vehicle',
+  authMiddleware,
+  authorizeRoles('admin', 'superadmin', 'dispatcher', 'hr', 'Fleet Maintenance Manager', 'Compliance Manager'),
   FileUpload.fields([
     { name: 'image', maxCount: 1 },
     { name: 'oneTimeInspectionFiles', maxCount: 50 },
@@ -732,8 +734,6 @@ dispatcherRoute.post(
     // Incident files (supporting up to 20 incidents with multiple files each)
     ...Array.from({ length: 20 }, (_, i) => ({ name: `incidentFiles_${i}`, maxCount: 10 }))
   ]),
-  authMiddleware,
-  authorizeRoles('admin', 'superadmin', 'dispatcher', 'hr', 'Fleet Maintenance Manager', 'Compliance Manager'),
   checkTrialAccess,
   createVehicle
 )
@@ -757,6 +757,8 @@ dispatcherRoute.get(
 )
 dispatcherRoute.put(
   '/vehicle/:id',
+  authMiddleware,
+  authorizeRoles('admin', 'superadmin', 'dispatcher', 'hr', 'Fleet Maintenance Manager', 'Compliance Manager'),
   FileUpload.fields([
     { name: 'image', maxCount: 1 },
     { name: 'oneTimeInspectionFiles', maxCount: 50 },
@@ -765,8 +767,6 @@ dispatcherRoute.put(
     // Incident files (supporting up to 20 incidents with multiple files each)
     ...Array.from({ length: 20 }, (_, i) => ({ name: `incidentFiles_${i}`, maxCount: 10 }))
   ]),
-  authMiddleware,
-  authorizeRoles('admin', 'superadmin', 'dispatcher', 'hr', 'Fleet Maintenance Manager', 'Compliance Manager'),
   updateVehicle
 )
 dispatcherRoute.delete(
@@ -918,9 +918,9 @@ dispatcherRoute.get(
 dispatcherRoute.post(
   '/trip',
   // Allow uploading trip documents and load securement pictures during trip creation
-  FileUpload.fields([{ name: 'documents' }, { name: 'loadSecurementPictures' }]),
   authMiddleware,
   authorizeRoles('admin', 'superadmin', 'dispatcher'),
+  FileUpload.fields([{ name: 'documents' }, { name: 'loadSecurementPictures' }]),
   createTrip
 )
 dispatcherRoute.get(
@@ -979,9 +979,9 @@ dispatcherRoute.post(
 )
 dispatcherRoute.post(
   '/trip/:id/documents',
-  FileUpload.single('document'),
   authMiddleware,
   authorizeRoles('admin', 'superadmin', 'dispatcher'),
+  FileUpload.single('document'),
   uploadTripDocument
 )
 dispatcherRoute.delete(
@@ -1006,9 +1006,9 @@ dispatcherRoute.get(
 )
 dispatcherRoute.post(
   '/load/:loadId/delivery-document/:documentType',
-  FileUpload.single('document'),
   authMiddleware,
   authorizeRoles('admin', 'superadmin', 'dispatcher'),
+  FileUpload.single('document'),
   uploadDeliveryDocument
 )
 dispatcherRoute.post(

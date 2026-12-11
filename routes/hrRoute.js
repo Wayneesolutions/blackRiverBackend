@@ -391,9 +391,9 @@ hrRoute.get(
 );
 hrRoute.put(
   '/update-receipt/:id',
-  FileUpload.single('file'),
   authMiddleware,
   authorizeRoles('admin', 'superadmin', 'hr', 'Compliance Manager', 'accountant'),
+  FileUpload.single('file'),
   updateReceipt
 );
 hrRoute.delete(

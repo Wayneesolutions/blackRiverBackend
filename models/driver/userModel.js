@@ -305,4 +305,15 @@ userSchema.index(
   { unique: true, partialFilterExpression: { internalId: { $type: 'string' } } }
 );
 
+// Never send password hashes or reset/invite tokens to a client. res.json() calls toJSON(),
+// so every endpoint that returns a user document gets this, even ones that forgot
+// .select('-password'). Code that needs the hash still reads it from the document itself.
+const HIDDEN_USER_FIELDS = ['password', 'passwordResetToken', 'passwordResetExpires'];
+userSchema.set('toJSON', {
+  transform: (doc, ret) => {
+    for (const field of HIDDEN_USER_FIELDS) delete ret[field];
+    return ret;
+  }
+});
+
 export const User = mongoose.model('User', userSchema);
