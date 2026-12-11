@@ -2,7 +2,6 @@
 import jwt from "jsonwebtoken";
 import { User } from "../models/driver/userModel.js";
 import { isMongoConnected, waitForMongoConnection } from "../config/mongoConnection.js";
-console.log(process.env.JWT_SECRET);
 
 const isLimitedAccessAllowed = (req) => {
   const readOnlyMethods = ['GET', 'HEAD', 'OPTIONS'];

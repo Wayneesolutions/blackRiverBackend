@@ -1,6 +1,5 @@
 import jwt from "jsonwebtoken";
-
-const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
+import { getJwtSecret } from "../utils/jwtSecret.js";
 
 // Middleware to protect routes
 export const authAdmin = (req, res, next) => {
@@ -11,7 +10,7 @@ export const authAdmin = (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
     req.user = decoded; // attach admin info
     next();
   } catch (err) {

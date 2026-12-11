@@ -6,7 +6,7 @@ import Load from "../models/loadModel.js";
 import DriverActivity from "../models/driver/driverActivityModel.js";
 import { checkTrialStatus } from "../utils/trialUtils.js";
 import { getUserCompanyId } from "../utils/companyFilter.js";
-const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
+import { getJwtSecret } from "../utils/jwtSecret.js";
 
 const getCompanyContext = (req) => {
   const role = req.user?.role;
@@ -95,7 +95,7 @@ export const loginAdmin = async (req, res) => {
     // 5. Create JWT
     const token = jwt.sign(
       { id: admin._id, role: admin.role },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: "1d" }
     );
 

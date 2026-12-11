@@ -3,8 +3,7 @@ import { User } from "../models/driver/userModel.js";
 import { hashPassword, comparePassword } from "../services/bcrypt.js"
 import { getCoordinatesFromAddress } from "../services/googlemap.js";
 import 'dotenv/config'
-const JWT_SECRET = process.env.JWT_SECRET 
-console.log(JWT_SECRET);
+import { getJwtSecret } from "../utils/jwtSecret.js";
 
 // ✅ Register Super Admin
 export const registerSuperAdmin = async (req, res) => {
@@ -120,7 +119,7 @@ export const loginSuperAdmin = async (req, res) => {
 
     const token = jwt.sign(
       { id: superAdmin._id, role: superAdmin.role },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: "30d" }
     );
 
