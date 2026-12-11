@@ -5,6 +5,12 @@ import { config } from "./config/config.js";
 import http from "http";
 import { initSocket } from "./services/socketIo.js";
 
+// Refuse to start without a JWT secret, so tokens are never signed or checked with a missing key
+if (!process.env.JWT_SECRET) {
+  console.error("❌ JWT_SECRET is not set. Add it to the environment (.env) before starting the server.");
+  process.exit(1);
+}
+
 const server = http.createServer(app);
 
 // initialize socket.io

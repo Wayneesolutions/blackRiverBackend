@@ -8,7 +8,7 @@ import { startTrial, resolveDefaultTrialDays } from "../utils/trialUtils.js";
 import { assignPlan, resolvePlanPricing, PlanAssignmentError } from "../utils/planAssignment.js";
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
+import { getJwtSecret } from "../utils/jwtSecret.js";
 
 // Helper function to generate signed URL for S3 images
 const generateSignedUrl = async (url) => {
@@ -164,7 +164,7 @@ export const registerAdmin = async (req, res) => {
     // Generate JWT token for immediate login
     const token = jwt.sign(
       { id: admin._id, role: admin.role },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: "1d" }
     );
 
