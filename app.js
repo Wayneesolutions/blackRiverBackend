@@ -48,6 +48,7 @@ import { getCurrentUserProfile, updateCurrentUserProfile, changePassword } from 
 import { sendPasswordResetEmail, sendContactInquiryEmail } from "./services/emailService.js";
 import { ContactInquiry } from "./models/contactInquiryModel.js";
 import { apiLogger } from "./middleware/apiLogger.js";
+import { resolveInsideDir } from "./utils/safeUploadPath.js";
 
 // (async () => {
 //   await syncVehiclesFromGeotab();
@@ -186,11 +187,21 @@ app.get("/api/v1/places/textsearch", getPlaceTextSearch);
 app.get("/api/v1/places/details", getPlaceDetails);
 
 // Test route for image access
+// Only plain file names inside uploads/images are served. Express decodes "%2F" in the
+// param, so without this check "..%2F..%2F.env" would read files outside the folder.
 app.get("/api/v1/test-image/:filename", (req, res) => {
-  const filename = req.params.filename;
+  const imagesDir = path.join(process.cwd(), 'uploads', 'images');
+  const filePath = resolveInsideDir(imagesDir, req.params.filename);
+  if (!filePath) {
+    return res.status(400).json({ success: false, message: "Invalid file name" });
+  }
   res.header('Access-Control-Allow-Origin', '*');
   res.header('Cross-Origin-Resource-Policy', 'cross-origin');
-  res.sendFile(path.join(process.cwd(), 'uploads', 'images', filename));
+  res.sendFile(filePath, { dotfiles: 'deny' }, (err) => {
+    if (err && !res.headersSent) {
+      res.status(err.statusCode || 404).json({ success: false, message: "File not found" });
+    }
+  });
 });
 
 app.post("/api/v1/login", async (req, res) => {
